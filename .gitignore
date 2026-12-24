@@ -9,3 +9,7 @@ dist/
 *.db
 *.sqlite
 *.sqlite3
+
+# Agent run database and traces
+data/
+evals/results/partial.md

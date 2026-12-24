@@ -1,11 +1,13 @@
 [project]
-name = "store-ops-starter-kit"
+name = "store-ops-agent"
 version = "0.1.0"
-description = "Mock e-commerce platform and starter kit for Express Analytics Agentic Systems take-home assignments."
+description = "Guardrailed store-operations agent: diagnoses a revenue drop and fixes it with human approval."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "anthropic>=1.0",
     "fastapi>=0.115.0",
+    "httpx2>=2.0",
     "pydantic>=2.10.0",
     "uvicorn>=0.32.0",
 ]
@@ -13,19 +15,21 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "httpx>=0.28.0",
+    "mypy>=1.13",
     "pytest>=8.3.0",
     "ruff>=0.8.0",
 ]
 
 [project.scripts]
 store-api = "store_api.app:run"
+store-agent = "store_agent.__main__:main"
 
 [build-system]
 requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["store_api"]
+packages = ["store_api", "store_agent"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -56,7 +60,13 @@ extend-select = [
 max-complexity = 10
 
 [tool.ruff.lint.isort]
-known-first-party = ["store_api"]
+known-first-party = ["store_api", "store_agent"]
 
 [tool.ruff.lint.pylint]
 max-args = 7
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["store_agent"]
